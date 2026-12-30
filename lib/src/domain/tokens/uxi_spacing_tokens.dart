@@ -1,26 +1,44 @@
 /// Boşluk ölçüleri (mantıksal piksel).
+///
+/// Adlar web'deki `--uxu-space-*` değişkenleriyle aynıdır.
 class UxiSpacingTokens {
   /// Boşluk ölçeğini oluşturur.
   const UxiSpacingTokens({
-    this.xs = 4,
-    this.sm = 8,
-    this.md = 16,
-    this.lg = 24,
-    this.xl = 32,
+    this.space1 = 4,
+    this.space2 = 8,
+    this.space3 = 12,
+    this.space4 = 16,
+    this.space5 = 20,
+    this.space6 = 24,
+    this.space8 = 32,
+    this.space10 = 40,
+    this.space12 = 48,
   });
 
-  /// Çok küçük boşluk.
-  final double xs;
+  /// İkon ile etiket arası gibi en dar boşluk.
+  final double space1;
 
-  /// Küçük boşluk.
-  final double sm;
+  /// Standart öğe iç boşluğu.
+  final double space2;
 
-  /// Orta boşluk.
-  final double md;
+  /// Girdi alanlarının yatay iç boşluğu.
+  final double space3;
 
-  /// Büyük boşluk.
-  final double lg;
+  /// Standart kart ve bileşen iç boşluğu.
+  final double space4;
 
-  /// Çok büyük boşluk.
-  final double xl;
+  /// Dialog iç boşluğu.
+  final double space5;
+
+  /// Sayfa kenar boşluğu.
+  final double space6;
+
+  /// Büyük bölümler arası boşluk.
+  final double space8;
+
+  /// Çok geniş boşluk.
+  final double space10;
+
+  /// En geniş boşluk.
+  final double space12;
 }

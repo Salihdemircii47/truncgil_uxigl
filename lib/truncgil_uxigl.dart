@@ -10,5 +10,7 @@ export 'src/domain/theme/uxi_theme_mode.dart';
 export 'src/domain/theme/uxi_theme_settings.dart';
 export 'src/domain/theme/uxi_theme_storage.dart';
 export 'src/domain/tokens/uxi_glass_tokens.dart';
+export 'src/domain/tokens/uxi_motion_tokens.dart';
+export 'src/domain/tokens/uxi_radius_tokens.dart';
 export 'src/domain/tokens/uxi_spacing_tokens.dart';
 export 'src/infrastructure/in_memory_uxi_theme_storage.dart';
