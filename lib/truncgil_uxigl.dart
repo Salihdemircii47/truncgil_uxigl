@@ -2,6 +2,9 @@
 library;
 
 export 'src/application/uxi_theme_controller.dart';
+export 'src/application/uxi_theme_data.dart';
+export 'src/application/uxi_theme_mode_material.dart';
+export 'src/application/uxi_theme_provider.dart';
 export 'src/domain/presets/uxi_default_theme_preset.dart';
 export 'src/domain/presets/uxi_theme_preset.dart';
 export 'src/domain/presets/uxi_theme_preset_registry.dart';
