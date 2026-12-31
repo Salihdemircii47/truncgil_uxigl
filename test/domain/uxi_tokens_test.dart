@@ -37,4 +37,44 @@ void main() {
     expect(UxiGlassTokens.fromIntensity(0).saturation, 1);
     expect(UxiGlassTokens.fromIntensity(500).blurSigma, 32);
   });
+
+  test('aynı değerli token\'lar eşittir', () {
+    // Değerler çalışırken üretilir; böylece const nesne paylaşılmaz.
+    final four = double.parse('4');
+    final fast = Duration(milliseconds: int.parse('160'));
+
+    expect(UxiSpacingTokens(space1: four), const UxiSpacingTokens());
+    expect(UxiRadiusTokens.fromBase(12), const UxiRadiusTokens());
+    expect(UxiGlassTokens.fromIntensity(82), const UxiGlassTokens());
+    expect(UxiMotionTokens(fast: fast), const UxiMotionTokens());
+    expect(
+      UxiRadiusTokens.fromBase(12).hashCode,
+      const UxiRadiusTokens().hashCode,
+    );
+  });
+
+  test('farklı değerli token\'lar eşit değildir', () {
+    expect(
+      const UxiSpacingTokens(space12: 50),
+      isNot(const UxiSpacingTokens()),
+    );
+    expect(const UxiRadiusTokens(full: 1), isNot(const UxiRadiusTokens()));
+    expect(
+      const UxiGlassTokens(saturation: 1),
+      isNot(const UxiGlassTokens()),
+    );
+    expect(
+      const UxiMotionTokens(normal: Duration.zero),
+      isNot(const UxiMotionTokens()),
+    );
+  });
+
+  test('aynı değerli UxiThemeData nesneleri eşittir', () {
+    final data = UxiThemeData(
+      radius: UxiRadiusTokens.fromBase(12),
+      glass: UxiGlassTokens.fromIntensity(82),
+    );
+
+    expect(data, const UxiThemeData());
+  });
 }

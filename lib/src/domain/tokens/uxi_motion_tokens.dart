@@ -11,4 +11,11 @@ class UxiMotionTokens {
 
   /// Açılma ve kapanma gibi normal geçişler.
   final Duration normal;
+
+  @override
+  bool operator ==(Object other) =>
+      other is UxiMotionTokens && other.fast == fast && other.normal == normal;
+
+  @override
+  int get hashCode => Object.hash(fast, normal);
 }

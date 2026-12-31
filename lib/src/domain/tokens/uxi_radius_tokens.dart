@@ -38,4 +38,17 @@ class UxiRadiusTokens {
 
   /// Tam yuvarlak (hap veya daire).
   final double full;
+
+  @override
+  bool operator ==(Object other) =>
+      other is UxiRadiusTokens &&
+      other.xs == xs &&
+      other.sm == sm &&
+      other.md == md &&
+      other.lg == lg &&
+      other.xl == xl &&
+      other.full == full;
+
+  @override
+  int get hashCode => Object.hash(xs, sm, md, lg, xl, full);
 }

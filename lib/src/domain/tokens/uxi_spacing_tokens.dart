@@ -41,4 +41,30 @@ class UxiSpacingTokens {
 
   /// En geniş boşluk.
   final double space12;
+
+  @override
+  bool operator ==(Object other) =>
+      other is UxiSpacingTokens &&
+      other.space1 == space1 &&
+      other.space2 == space2 &&
+      other.space3 == space3 &&
+      other.space4 == space4 &&
+      other.space5 == space5 &&
+      other.space6 == space6 &&
+      other.space8 == space8 &&
+      other.space10 == space10 &&
+      other.space12 == space12;
+
+  @override
+  int get hashCode => Object.hash(
+        space1,
+        space2,
+        space3,
+        space4,
+        space5,
+        space6,
+        space8,
+        space10,
+        space12,
+      );
 }

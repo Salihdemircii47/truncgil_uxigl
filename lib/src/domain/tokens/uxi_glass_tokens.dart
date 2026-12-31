@@ -17,4 +17,13 @@ class UxiGlassTokens {
 
   /// Arka plan renk doygunluğu çarpanı (1 = değişmez).
   final double saturation;
+
+  @override
+  bool operator ==(Object other) =>
+      other is UxiGlassTokens &&
+      other.blurSigma == blurSigma &&
+      other.saturation == saturation;
+
+  @override
+  int get hashCode => Object.hash(blurSigma, saturation);
 }
