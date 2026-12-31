@@ -42,7 +42,7 @@ void main() {
       ),
     );
 
-    expect(uxi, const UxiThemeData());
+    expect(uxi, UxiThemeData());
   });
 
   testWidgets('mod değişince widget yeniden çizilir', (tester) async {
@@ -92,7 +92,7 @@ void main() {
   });
 
   test('copyWith yalnızca verilen alanı değiştirir', () {
-    const data = UxiThemeData();
+    final data = UxiThemeData();
     final copy = data.copyWith(performanceTier: UxiPerformanceTier.reduced);
 
     expect(copy.performanceTier, UxiPerformanceTier.reduced);

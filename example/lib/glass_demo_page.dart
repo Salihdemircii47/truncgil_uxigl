@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:truncgil_uxigl/truncgil_uxigl.dart';
 
+import 'palette_picker.dart';
+
 /// Cam yüzeyi renkli bir arka plan üzerinde gösterir.
 class GlassDemoPage extends StatelessWidget {
   const GlassDemoPage({super.key});
@@ -10,7 +12,9 @@ class GlassDemoPage extends StatelessWidget {
     return const Scaffold(
       body: Stack(
         children: [
-          Positioned.fill(child: _Background()),
+          Center(
+            child: SizedBox(width: 640, height: 720, child: _Background()),
+          ),
           Center(
             child: SingleChildScrollView(
               padding: EdgeInsets.all(16),
@@ -55,6 +59,10 @@ class _GlassCard extends StatelessWidget {
             selected: {settings.mode},
             onSelectionChanged: (value) => controller.setMode(value.first),
           ),
+          SizedBox(height: spacing.space5),
+          const Text('Palet'),
+          SizedBox(height: spacing.space2),
+          const PalettePicker(),
           SizedBox(height: spacing.space5),
           const Text('Cam efekti'),
           SizedBox(height: spacing.space2),

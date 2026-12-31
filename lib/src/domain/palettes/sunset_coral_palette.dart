@@ -1,0 +1,50 @@
+import '../tokens/uxi_color_tokens.dart';
+import 'uxi_palette.dart';
+
+/// Web'deki `sunset-coral` paleti.
+const sunsetCoralPalette = UxiPalette(
+  id: 'sunset-coral',
+  name: 'Solar Coral',
+  light: UxiColorTokens(
+    primary: 0xFFE11D48,
+    primaryHover: 0xFFBE123C,
+    onPrimary: 0xFFFFFFFF,
+    primaryContainer: 0xD1FFE4E6,
+    onPrimaryContainer: 0xFF881337,
+    secondary: 0xFFF97316,
+    accentGlow: 0x47E11D48,
+    bgCanvas: 0xFFFDF3F5,
+    bgElevated: 0xFFFFFAFB,
+    surfaceGlass: 0xD1FFF6F8,
+    surfaceGlassHover: 0xF0FFFAFB,
+    surfaceTonal: 0xFFF9E5E9,
+    surfaceTonalHigh: 0xFFF3D5DC,
+    surfaceElevated: 0xFFFFF7F8,
+    borderSubtle: 0x1CE11D48,
+    borderStrong: 0x36E11D48,
+    textPrimary: 0xFF280B13,
+    textSecondary: 0xFF69414B,
+    textMuted: 0xFF966B76,
+  ),
+  dark: UxiColorTokens(
+    primary: 0xFFFB7185,
+    primaryHover: 0xFFFDA4AF,
+    onPrimary: 0xFF09090B, // Web'de beyaz; WCAG AA için koyu.
+    primaryContainer: 0xC24C0519,
+    onPrimaryContainer: 0xFFFFE4E6,
+    secondary: 0xFFFB923C,
+    accentGlow: 0x61FB7185,
+    bgCanvas: 0xFF12080C,
+    bgElevated: 0xFF1C0E14,
+    surfaceGlass: 0xC2221018,
+    surfaceGlassHover: 0xE02E1621,
+    surfaceTonal: 0xFF27141C,
+    surfaceTonalHigh: 0xFF351B26,
+    surfaceElevated: 0xFF211018,
+    borderSubtle: 0x24FB7185,
+    borderStrong: 0x3DFB7185,
+    textPrimary: 0xFFFFF2F4,
+    textSecondary: 0xFFD4A8B0,
+    textMuted: 0xFF997079,
+  ),
+);

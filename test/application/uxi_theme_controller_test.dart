@@ -11,7 +11,16 @@ class _TestPreset extends UxiThemePreset {
   String get displayName => 'Test';
 
   @override
-  int get defaultSeed => 0xFFFF0000;
+  UxiPalette get defaultPalette => UxiPalettes.sunsetCoral;
+}
+
+class _FailingStorage implements UxiThemeStorage {
+  @override
+  Future<UxiThemeSettings?> load() async => null;
+
+  @override
+  Future<void> save(UxiThemeSettings settings) async =>
+      throw StateError('disk dolu');
 }
 
 void main() {
@@ -57,11 +66,9 @@ void main() {
     expect(count, 0);
   });
 
-  test('ana renk ve performans seviyesi değişir', () async {
-    await controller.setSeedPalette(0xFF00FF00);
+  test('performans seviyesi değişir', () async {
     await controller.setPerformanceTier(UxiPerformanceTier.reduced);
 
-    expect(controller.settings.seedPalette, 0xFF00FF00);
     expect(controller.settings.performanceTier, UxiPerformanceTier.reduced);
   });
 
@@ -69,7 +76,7 @@ void main() {
     await controller.selectPreset('test');
 
     expect(controller.preset, isA<_TestPreset>());
-    expect(controller.settings.seedPalette, 0xFFFF0000);
+    expect(controller.palette, UxiPalettes.sunsetCoral);
   });
 
   test('kayıtlı olmayan tema seçilemez', () async {
@@ -88,12 +95,46 @@ void main() {
 
   test('kayıttaki tema silinmişse varsayılana döner', () async {
     await storage.save(
-      const UxiThemeSettings(presetId: 'silinmis', seedPalette: 0xFF000000),
+      const UxiThemeSettings(
+        presetId: 'silinmis',
+        paletteId: 'eski',
+        customSeed: 0xFF000000,
+      ),
     );
 
     await controller.load();
 
     expect(controller.preset.id, 'default');
     expect(controller.settings.presetId, 'default');
+    expect(controller.settings.paletteId, 'graphite-mono');
+    expect(controller.settings.customSeed, isNull);
+  });
+
+  test('hazır palet seçilir', () async {
+    await controller.selectPalette('emerald-mint');
+
+    expect(controller.palette, UxiPalettes.emeraldMint);
+  });
+
+  test('olmayan palet seçilemez', () async {
+    await expectLater(controller.selectPalette('yok'), throwsArgumentError);
+  });
+
+  test('özel renk palet üretir, hazır palet seçilince kalkar', () async {
+    await controller.setCustomSeed(0xFF7C3AED);
+    expect(controller.palette.id, UxiTonalPaletteGenerator.customId);
+
+    await controller.selectPalette('graphite-mono');
+    expect(controller.settings.customSeed, isNull);
+    expect(controller.palette, UxiPalettes.graphiteMono);
+  });
+
+  test('kayıt başarısız olursa eski tercihe döner', () async {
+    final failing = create(_FailingStorage());
+    addTearDown(failing.dispose);
+
+    await expectLater(failing.setMode(UxiThemeMode.dark), throwsStateError);
+
+    expect(failing.settings.mode, UxiThemeMode.system);
   });
 }

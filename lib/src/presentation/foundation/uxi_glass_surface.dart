@@ -28,29 +28,30 @@ class UxiGlassSurface extends StatelessWidget {
   /// Köşe yuvarlaklığı. Verilmezse `radius.lg` kullanılır.
   final double? radius;
 
-  /// Camın rengi. Verilmezse temanın yüzey rengi kullanılır.
+  /// Camın rengi. Verilmezse paletin cam rengi kullanılır.
   final Color? tint;
 
   static const _glassAlpha = 194; // yaklaşık %76
-  static const _borderAlpha = 36; // yaklaşık %14
 
   @override
   Widget build(BuildContext context) {
     final uxi = context.uxi;
-    final colors = Theme.of(context).colorScheme;
+    final colors = uxi.colors;
     final effect = UxiGlassEffect.resolve(
       tokens: uxi.glass,
       tier: uxi.performanceTier,
       reduceTransparency: MediaQuery.maybeHighContrastOf(context) ?? false,
     );
     final borderRadius = BorderRadius.circular(radius ?? uxi.radius.lg);
-    final color = tint ?? colors.surface;
+    final opaqueColor = tint?.withAlpha(255) ?? Color(colors.surfaceElevated);
+    final glassColor =
+        tint?.withAlpha(_glassAlpha) ?? Color(colors.surfaceGlass);
 
     final surface = DecoratedBox(
       decoration: BoxDecoration(
-        color: color.withAlpha(effect.isOpaque ? 255 : _glassAlpha),
+        color: effect.isOpaque ? opaqueColor : glassColor,
         borderRadius: borderRadius,
-        border: Border.all(color: colors.onSurface.withAlpha(_borderAlpha)),
+        border: Border.all(color: Color(colors.borderSubtle)),
       ),
       child: Padding(
         padding: padding ?? EdgeInsets.all(uxi.spacing.space4),

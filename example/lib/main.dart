@@ -46,11 +46,25 @@ class _ExampleAppState extends State<ExampleApp> {
   }
 
   ThemeData _theme(UxiThemeController controller, Brightness brightness) {
+    final palette = controller.palette;
+    final colors =
+        brightness == Brightness.light ? palette.light : palette.dark;
     return ThemeData(
-      brightness: brightness,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: Color(colors.primary),
+        brightness: brightness,
+      ).copyWith(
+        primary: Color(colors.primary),
+        onPrimary: Color(colors.onPrimary),
+        secondaryContainer: Color(colors.primary),
+        onSecondaryContainer: Color(colors.onPrimary),
+        onSurface: Color(colors.textPrimary),
+      ),
+      scaffoldBackgroundColor: Color(colors.bgCanvas),
       extensions: [
         UxiThemeData.fromPreset(
           controller.preset,
+          colors: colors,
           performanceTier: controller.settings.performanceTier,
         ),
       ],

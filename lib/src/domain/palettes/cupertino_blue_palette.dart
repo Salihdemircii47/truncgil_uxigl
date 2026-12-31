@@ -1,0 +1,50 @@
+import '../tokens/uxi_color_tokens.dart';
+import 'uxi_palette.dart';
+
+/// Web'deki `cupertino-blue` paleti.
+const cupertinoBluePalette = UxiPalette(
+  id: 'cupertino-blue',
+  name: 'Sapphire Blue',
+  light: UxiColorTokens(
+    primary: 0xFF0066CC,
+    primaryHover: 0xFF0052A3,
+    onPrimary: 0xFFFFFFFF,
+    primaryContainer: 0x1A0066CC,
+    onPrimaryContainer: 0xFF002855,
+    secondary: 0xFF5856D6,
+    accentGlow: 0x380066CC,
+    bgCanvas: 0xFFF6F7F9,
+    bgElevated: 0xFFFFFFFF,
+    surfaceGlass: 0xE0FFFFFF,
+    surfaceGlassHover: 0xF5FFFFFF,
+    surfaceTonal: 0xFFF1F3F6,
+    surfaceTonalHigh: 0xFFE7EAF0,
+    surfaceElevated: 0xFFFFFFFF,
+    borderSubtle: 0x140F172A,
+    borderStrong: 0x290F172A,
+    textPrimary: 0xFF0F172A,
+    textSecondary: 0xFF475569,
+    textMuted: 0xFF64748B,
+  ),
+  dark: UxiColorTokens(
+    primary: 0xFF2997FF,
+    primaryHover: 0xFF52ADFF,
+    onPrimary: 0xFF09090B, // Web'de beyaz; WCAG AA için koyu.
+    primaryContainer: 0xC20D2B4E,
+    onPrimaryContainer: 0xFFB8DFFF,
+    secondary: 0xFF7D7AFF,
+    accentGlow: 0x612997FF,
+    bgCanvas: 0xFF070A12,
+    bgElevated: 0xFF0D1322,
+    surfaceGlass: 0xBD0F1728,
+    surfaceGlassHover: 0xDB162138,
+    surfaceTonal: 0xFF131C31,
+    surfaceTonalHigh: 0xFF1A2742,
+    surfaceElevated: 0xFF10182B,
+    borderSubtle: 0x1F82B9FF,
+    borderStrong: 0x3882B9FF,
+    textPrimary: 0xFFF4F8FF,
+    textSecondary: 0xFF94ACC9,
+    textMuted: 0xFF637B99,
+  ),
+);

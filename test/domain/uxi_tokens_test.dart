@@ -75,6 +75,6 @@ void main() {
       glass: UxiGlassTokens.fromIntensity(82),
     );
 
-    expect(data, const UxiThemeData());
+    expect(data, UxiThemeData());
   });
 }

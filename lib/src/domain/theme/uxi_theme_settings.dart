@@ -6,7 +6,8 @@ class UxiThemeSettings {
   /// Yeni bir tercih kümesi oluşturur.
   const UxiThemeSettings({
     required this.presetId,
-    required this.seedPalette,
+    required this.paletteId,
+    this.customSeed,
     this.mode = UxiThemeMode.system,
     this.performanceTier = UxiPerformanceTier.balanced,
   });
@@ -14,8 +15,11 @@ class UxiThemeSettings {
   /// Seçili temanın kimliği.
   final String presetId;
 
-  /// Paletin üretileceği ana renk (ARGB, ör. `0xFF3B82F6`).
-  final int seedPalette;
+  /// Seçili hazır paletin kimliği.
+  final String paletteId;
+
+  /// Özel marka rengi (ARGB). `null` ise [paletteId] kullanılır.
+  final int? customSeed;
 
   /// Açık/koyu/sistem tercihi.
   final UxiThemeMode mode;
@@ -24,15 +28,19 @@ class UxiThemeSettings {
   final UxiPerformanceTier performanceTier;
 
   /// Verilen alanları değiştirilmiş bir kopya döndürür.
+  ///
+  /// [paletteId] verilirse özel renk kaldırılır.
   UxiThemeSettings copyWith({
     String? presetId,
-    int? seedPalette,
+    String? paletteId,
+    int? customSeed,
     UxiThemeMode? mode,
     UxiPerformanceTier? performanceTier,
   }) {
     return UxiThemeSettings(
       presetId: presetId ?? this.presetId,
-      seedPalette: seedPalette ?? this.seedPalette,
+      paletteId: paletteId ?? this.paletteId,
+      customSeed: customSeed ?? (paletteId == null ? this.customSeed : null),
       mode: mode ?? this.mode,
       performanceTier: performanceTier ?? this.performanceTier,
     );
@@ -42,10 +50,12 @@ class UxiThemeSettings {
   bool operator ==(Object other) =>
       other is UxiThemeSettings &&
       other.presetId == presetId &&
-      other.seedPalette == seedPalette &&
+      other.paletteId == paletteId &&
+      other.customSeed == customSeed &&
       other.mode == mode &&
       other.performanceTier == performanceTier;
 
   @override
-  int get hashCode => Object.hash(presetId, seedPalette, mode, performanceTier);
+  int get hashCode =>
+      Object.hash(presetId, paletteId, customSeed, mode, performanceTier);
 }

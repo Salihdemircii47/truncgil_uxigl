@@ -1,0 +1,50 @@
+import '../tokens/uxi_color_tokens.dart';
+import 'uxi_palette.dart';
+
+/// Web'deki `amber-gold` paleti.
+const amberGoldPalette = UxiPalette(
+  id: 'amber-gold',
+  name: 'Amber Gold',
+  light: UxiColorTokens(
+    primary: 0xFFD97706,
+    primaryHover: 0xFFB45309,
+    onPrimary: 0xFF09090B, // Web'de beyaz; WCAG AA için koyu.
+    primaryContainer: 0xD6FEF3C7,
+    onPrimaryContainer: 0xFF78350F,
+    secondary: 0xFFEA580C,
+    accentGlow: 0x47D97706,
+    bgCanvas: 0xFFFCF7EE,
+    bgElevated: 0xFFFFFDF9,
+    surfaceGlass: 0xD1FEFAF1,
+    surfaceGlassHover: 0xF0FFFDF9,
+    surfaceTonal: 0xFFF5EBDA,
+    surfaceTonalHigh: 0xFFEDE0C7,
+    surfaceElevated: 0xFFFEFBF4,
+    borderSubtle: 0x1FD97706,
+    borderStrong: 0x38D97706,
+    textPrimary: 0xFF261907,
+    textSecondary: 0xFF665238,
+    textMuted: 0xFF947E61,
+  ),
+  dark: UxiColorTokens(
+    primary: 0xFFFBBF24,
+    primaryHover: 0xFFFCD34D,
+    onPrimary: 0xFF09090B,
+    primaryContainer: 0xC2451A03,
+    onPrimaryContainer: 0xFFFDE68A,
+    secondary: 0xFFFB923C,
+    accentGlow: 0x5CFBBF24,
+    bgCanvas: 0xFF110C06,
+    bgElevated: 0xFF1B140A,
+    surfaceGlass: 0xC220170C,
+    surfaceGlassHover: 0xE02C2011,
+    surfaceTonal: 0xFF261C0E,
+    surfaceTonalHigh: 0xFF342614,
+    surfaceElevated: 0xFF20170C,
+    borderSubtle: 0x24FBBF24,
+    borderStrong: 0x3DFBBF24,
+    textPrimary: 0xFFFFF9ED,
+    textSecondary: 0xFFD1BC9B,
+    textMuted: 0xFF968263,
+  ),
+);

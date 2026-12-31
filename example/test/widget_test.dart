@@ -7,6 +7,7 @@ void main() {
     await tester.pumpWidget(const ExampleApp());
     expect(find.byType(BackdropFilter), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Kapalı'));
     await tester.tap(find.text('Kapalı'));
     await tester.pumpAndSettle();
 

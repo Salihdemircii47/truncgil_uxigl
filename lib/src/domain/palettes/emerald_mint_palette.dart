@@ -1,0 +1,50 @@
+import '../tokens/uxi_color_tokens.dart';
+import 'uxi_palette.dart';
+
+/// Web'deki `emerald-mint` paleti.
+const emeraldMintPalette = UxiPalette(
+  id: 'emerald-mint',
+  name: 'Emerald Mint',
+  light: UxiColorTokens(
+    primary: 0xFF059669,
+    primaryHover: 0xFF047857,
+    onPrimary: 0xFF09090B, // Web'de beyaz; WCAG AA için koyu.
+    primaryContainer: 0xD1D1FAE5,
+    onPrimaryContainer: 0xFF064E3B,
+    secondary: 0xFF0D9488,
+    accentGlow: 0x47059669,
+    bgCanvas: 0xFFF1FAF6,
+    bgElevated: 0xFFFAFFFD,
+    surfaceGlass: 0xD1F4FCF9,
+    surfaceGlassHover: 0xF0FAFFFD,
+    surfaceTonal: 0xFFE2F4EC,
+    surfaceTonalHigh: 0xFFD2ECE1,
+    surfaceElevated: 0xFFF6FCFA,
+    borderSubtle: 0x1F059669,
+    borderStrong: 0x38059669,
+    textPrimary: 0xFF09221A,
+    textSecondary: 0xFF3B5E52,
+    textMuted: 0xFF688A7E,
+  ),
+  dark: UxiColorTokens(
+    primary: 0xFF34D399,
+    primaryHover: 0xFF6EE7B7,
+    onPrimary: 0xFF09090B,
+    primaryContainer: 0xC2064E3B,
+    onPrimaryContainer: 0xFFA7F3D0,
+    secondary: 0xFF2DD4BF,
+    accentGlow: 0x6134D399,
+    bgCanvas: 0xFF060F0D,
+    bgElevated: 0xFF0B1A16,
+    surfaceGlass: 0xC20D1E19,
+    surfaceGlassHover: 0xE0132A23,
+    surfaceTonal: 0xFF112620,
+    surfaceTonalHigh: 0xFF18352C,
+    surfaceElevated: 0xFF0E201B,
+    borderSubtle: 0x2434D399,
+    borderStrong: 0x3D34D399,
+    textPrimary: 0xFFF0FDF8,
+    textSecondary: 0xFF9CC5B7,
+    textMuted: 0xFF668F82,
+  ),
+);

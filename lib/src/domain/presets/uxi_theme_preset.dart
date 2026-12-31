@@ -1,3 +1,5 @@
+import '../palettes/uxi_palette.dart';
+import '../palettes/uxi_palettes.dart';
 import '../tokens/uxi_glass_tokens.dart';
 import '../tokens/uxi_motion_tokens.dart';
 import '../tokens/uxi_radius_tokens.dart';
@@ -14,8 +16,20 @@ abstract class UxiThemePreset {
   /// Kullanıcıya gösterilen ad.
   String get displayName;
 
-  /// Varsayılan ana renk (ARGB).
-  int get defaultSeed;
+  /// Tema seçilince kullanılan palet.
+  UxiPalette get defaultPalette;
+
+  /// Kullanıcının seçebileceği paletler.
+  List<UxiPalette> get palettes => UxiPalettes.all;
+
+  /// Paleti bulur; yoksa `null` döner.
+  UxiPalette? findPalette(String id) {
+    if (id == defaultPalette.id) return defaultPalette;
+    for (final palette in palettes) {
+      if (palette.id == id) return palette;
+    }
+    return null;
+  }
 
   /// Boşluk token'ları.
   UxiSpacingTokens get spacing => const UxiSpacingTokens();

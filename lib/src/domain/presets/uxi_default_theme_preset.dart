@@ -1,3 +1,5 @@
+import '../palettes/uxi_palette.dart';
+import '../palettes/uxi_palettes.dart';
 import 'uxi_theme_preset.dart';
 
 /// Paketin varsayılan uxiGL teması.
@@ -11,7 +13,6 @@ class UxiDefaultThemePreset extends UxiThemePreset {
   @override
   String get displayName => 'uxiGL';
 
-  // uxiGL web varsayılanı: graphite-mono paletinin açık mod ana rengi.
   @override
-  int get defaultSeed => 0xFF18181B;
+  UxiPalette get defaultPalette => UxiPalettes.graphiteMono;
 }
