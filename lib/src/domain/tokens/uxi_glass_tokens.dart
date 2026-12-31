@@ -1,18 +1,20 @@
 /// Cam yüzey ölçüleri.
 class UxiGlassTokens {
-  /// Cam token'larını oluşturur.
-  const UxiGlassTokens({
-    this.blurSigma = 16,
-    this.opacity = 0.6,
-    this.borderOpacity = 0.2,
-  });
+  /// Cam token'larını oluşturur. Varsayılanlar 82 yoğunluğa karşılık gelir.
+  const UxiGlassTokens({this.blurSigma = 26, this.saturation = 1.74});
+
+  /// Ölçüleri web'deki gibi 0-100 arası [intensity] değerinden üretir.
+  factory UxiGlassTokens.fromIntensity(double intensity) {
+    final ratio = intensity.clamp(0, 100) / 100;
+    return UxiGlassTokens(
+      blurSigma: (ratio * 32).roundToDouble(),
+      saturation: (100 + ratio * 90).round() / 100,
+    );
+  }
 
   /// Blur gücü.
   final double blurSigma;
 
-  /// Yüzey opaklığı (0-1).
-  final double opacity;
-
-  /// Kenar parlaklığı opaklığı (0-1).
-  final double borderOpacity;
+  /// Arka plan renk doygunluğu çarpanı (1 = değişmez).
+  final double saturation;
 }
