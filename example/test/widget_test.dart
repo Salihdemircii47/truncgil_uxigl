@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   testWidgets('Kapalı seçilince cam efekti kalkar', (tester) async {
     await tester.pumpWidget(const ExampleApp());
-    expect(find.byType(BackdropFilter), findsOneWidget);
+    // Kart ve cam buton.
+    expect(find.byType(BackdropFilter), findsNWidgets(2));
 
     await tester.ensureVisible(find.text('Kapalı'));
     await tester.tap(find.text('Kapalı'));

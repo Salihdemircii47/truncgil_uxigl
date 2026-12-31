@@ -22,4 +22,8 @@ export 'src/domain/tokens/uxi_motion_tokens.dart';
 export 'src/domain/tokens/uxi_radius_tokens.dart';
 export 'src/domain/tokens/uxi_spacing_tokens.dart';
 export 'src/infrastructure/in_memory_uxi_theme_storage.dart';
+export 'src/presentation/components/button/uxi_button.dart';
+export 'src/presentation/components/button/uxi_button_style.dart'
+    show UxiButtonSize, UxiButtonVariant;
+export 'src/presentation/foundation/uxi_focus_ring.dart';
 export 'src/presentation/foundation/uxi_glass_surface.dart';
